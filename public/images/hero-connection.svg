@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 720" role="img" aria-label="Stockholm and Shanghai connected through technology">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#041632"/>
+      <stop offset=".48" stop-color="#06285b"/>
+      <stop offset="1" stop-color="#030d20"/>
+    </linearGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#092d5b"/>
+      <stop offset="1" stop-color="#020c1c"/>
+    </linearGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#2ec8ff"/>
+      <stop offset=".62" stop-color="#1798ff"/>
+      <stop offset="1" stop-color="#ff4fbb"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="9" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#2b9dff" opacity=".72"/>
+    </pattern>
+  </defs>
+  <rect width="1600" height="720" fill="url(#sky)"/>
+  <g opacity=".42" fill="url(#dots)">
+    <path d="M647 101l68-30 62 13 48-15 77 17 50 42-15 37-60 3-21 40-42 3-22 42-77-8-52-52-47-5-38-48z"/>
+    <path d="M918 110l68-11 60 22 72-8 49 42-19 30-65 5-13 44-51 16-34-20-18-56-58-15z"/>
+    <path d="M765 251l46 15 34 62-17 74-45 42-34-57 9-69-25-34z"/>
+  </g>
+  <g opacity=".18" stroke="#2b9dff" fill="none">
+    <path d="M540 80h650M520 125h720M500 170h770M490 215h790M480 260h820M480 305h820"/>
+    <path d="M610 56v278M685 45v300M760 42v318M835 40v320M910 42v318M985 48v300M1060 56v278"/>
+  </g>
+  <rect y="440" width="1600" height="280" fill="url(#water)"/>
+  <g fill="#020b18">
+    <path d="M0 430h54v-88h18v-76h11v76h18v88h36v-121h14v-68h10v68h12v121h55v-90h29v90h95v-50h57v50h102v290H0z"/>
+    <path d="M930 444h38v-85h25v85h32v-132h20v132h35v-173h28v173h28v-83h20v83h27v-130h36v130h27v-207h34v207h42V320h38v124h27V292h23v152h36V335h30v109h74v276H930z"/>
+  </g>
+  <g fill="#1268b6" opacity=".8">
+    <rect x="118" y="365" width="6" height="43"/>
+    <rect x="140" y="335" width="5" height="65"/>
+    <rect x="1097" y="342" width="8" height="75"/>
+    <rect x="1241" y="275" width="10" height="145"/>
+    <rect x="1345" y="318" width="7" height="96"/>
+    <rect x="1448" y="345" width="8" height="70"/>
+  </g>
+  <g transform="translate(1260 76)">
+    <path d="M0 350h72L44 192H27z" fill="#071120"/>
+    <path d="M27 192h17l8-48H20z" fill="#071120"/>
+    <path d="M20 144h32L37 97H30z" fill="#071120"/>
+    <path d="M30 97h7l-3-78z" fill="#ff4fc1"/>
+    <ellipse cx="36" cy="178" rx="38" ry="20" fill="#a92fff"/>
+    <ellipse cx="36" cy="178" rx="25" ry="8" fill="#ff6bd0"/>
+    <ellipse cx="36" cy="110" rx="25" ry="14" fill="#a92fff"/>
+    <path d="M18 226h36M12 271h48M6 314h60" stroke="#ff53c6" stroke-width="5"/>
+  </g>
+  <g filter="url(#glow)" fill="none" stroke-linecap="round">
+    <path d="M650 194C850 162 1027 176 1295 286" stroke="#1ac9ff" stroke-width="3"/>
+    <path d="M650 194C860 164 1087 179 1295 286" stroke="url(#beam)" stroke-width="7" opacity=".88"/>
+    <circle cx="650" cy="194" r="8" fill="#fff"/>
+    <circle cx="1295" cy="286" r="7" fill="#fff0c6"/>
+  </g>
+  <g opacity=".55" stroke="#1399ff">
+    <path d="M0 490h1600M0 535h1600M0 590h1600M0 650h1600"/>
+    <path d="M250 440 170 720M420 440 380 720M610 440 590 720M825 440v280M1050 440l45 280M1240 440l80 280M1430 440l120 280"/>
+  </g>
+  <g opacity=".36">
+    <path d="M0 466c220 35 350-10 560 10s355 23 540 0 320 8 500-8v10H0z" fill="#31a9ff"/>
+    <path d="M0 520c280 34 450-18 720 5s420-15 880 4v12H0z" fill="#0b5aa9"/>
+  </g>
+</svg>

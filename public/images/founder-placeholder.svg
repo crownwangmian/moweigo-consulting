@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 460">
+  <defs>
+    <linearGradient id="portrait-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#e4e9ee"/><stop offset="1" stop-color="#aeb8c3"/>
+    </linearGradient>
+  </defs>
+  <rect width="380" height="460" fill="url(#portrait-bg)"/>
+  <circle cx="190" cy="132" r="70" fill="#d8a27f"/>
+  <path d="M122 118c7-68 129-85 141 7-30-23-57-35-91-28-17 3-33 11-50 21z" fill="#111820"/>
+  <path d="M157 199h66l12 49h-90z" fill="#c99070"/>
+  <path d="M56 460c8-133 46-216 134-216s127 83 135 216z" fill="#101824"/>
+  <path d="m142 240 48 57 49-57 31 220H108z" fill="#f4f6f8"/>
+  <path d="m190 297 22 36-22 105-23-105z" fill="#143c72"/>
+  <path d="M58 460c9-101 29-166 86-203l46 180 46-180c57 38 78 102 87 203z" fill="#172231"/>
+  <path d="m86 433 83-80 17 26-67 81H75zm208 0-83-80-17 26 67 81h44z" fill="#253649"/>
+  <text x="190" y="444" fill="#708090" font-family="Arial, sans-serif" font-size="12" text-anchor="middle">PLACEHOLDER PORTRAIT</text>
+</svg>
