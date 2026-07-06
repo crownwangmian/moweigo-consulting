@@ -72,6 +72,27 @@ const services = [
   },
 ]
 
+const helpCards = [
+  {
+    icon: Code2,
+    image: '/images/service-development.svg',
+    title: 'Find the Right Development Team',
+    text: 'We help Swedish businesses identify reliable software development partners in China that match your requirements and budget.',
+  },
+  {
+    icon: CheckSquare,
+    image: '/images/service-partners.svg',
+    title: 'Evaluate Technology Partners',
+    text: 'We conduct technical and business evaluation to reduce risks and ensure you work with the right company.',
+  },
+  {
+    icon: Users,
+    image: '/images/service-projects.svg',
+    title: 'Manage Cross-Border Projects',
+    text: 'We support communication and coordination throughout the project lifecycle to ensure smooth execution.',
+  },
+]
+
 const reasons = [
   {
     icon: Building2,
@@ -287,30 +308,38 @@ function App() {
       </header>
 
       <main>
-        <section id="services" className="bg-white px-5 py-16 md:py-20 lg:py-3 xl:py-5">
-          <div className="mx-auto max-w-6xl lg:w-[76%] lg:max-w-[1240px]">
-            <SectionTitle>Our Services</SectionTitle>
-            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-              {services.map(({ icon: Icon, title, text }) => (
+        <section id="services" className="bg-white px-5 py-14 md:py-16 lg:py-[14px]">
+          <div className="mx-auto max-w-6xl lg:w-[73%] lg:max-w-[920px]">
+            <div className="mb-4 text-center lg:mb-[9px]">
+              <h2 className="text-2xl font-bold tracking-tight text-navy-950 md:text-[28px] lg:text-[18px] lg:leading-5">
+                What We Help With
+              </h2>
+              <span className="mx-auto mt-2 block h-0.5 w-6 bg-brand-500" />
+            </div>
+            <div className="grid gap-5 md:grid-cols-3 lg:gap-4">
+              {helpCards.map(({ icon: Icon, image, title, text }) => (
                 <article
                   key={title}
                   className="group overflow-hidden rounded-md border border-slate-200 bg-white shadow-card transition duration-300 hover:-translate-y-0.5 hover:shadow-lg"
                 >
-                  <div className="relative grid h-36 place-items-center overflow-hidden bg-navy-900 lg:h-[88px] xl:h-[104px] 2xl:h-[120px]">
-                    <div className="absolute -right-9 -top-9 h-28 w-28 rounded-full border border-brand-400/20 transition duration-500 group-hover:scale-110" />
-                    <div className="absolute -bottom-12 -left-8 h-28 w-28 rounded-full bg-brand-500/10" />
-                    <div className="relative grid h-14 w-14 place-items-center rounded-lg border border-brand-400/30 bg-brand-500/15 text-brand-400 shadow-glow lg:h-10 lg:w-10 xl:h-12 xl:w-12">
-                      <Icon className="h-7 w-7 lg:h-5 lg:w-5 xl:h-6 xl:w-6" strokeWidth={1.7} />
+                  <div className="relative h-40 overflow-hidden bg-navy-900 lg:h-[84px] xl:h-[92px]">
+                    <img
+                      src={image}
+                      alt=""
+                      className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                    />
+                    <div className="absolute bottom-0 left-4 grid h-9 w-9 place-items-center rounded bg-brand-600 text-white shadow-lg lg:left-3 lg:h-8 lg:w-8">
+                      <Icon className="h-5 w-5 lg:h-4 lg:w-4" strokeWidth={1.8} />
                     </div>
                   </div>
-                  <div className="px-6 pb-6 pt-6 lg:px-4 lg:pb-3 lg:pt-3 xl:px-5 xl:pb-4 xl:pt-4">
-                    <h3 className="text-xl font-bold leading-tight lg:text-[15px] xl:text-base">{title}</h3>
-                    <p className="mt-3 min-h-[72px] text-sm leading-relaxed text-slate-600 lg:mt-2 lg:min-h-[58px] lg:text-[10px] lg:leading-[1.4] xl:min-h-[66px] xl:text-[11px]">{text}</p>
+                  <div className="px-5 pb-5 pt-5 lg:px-3.5 lg:pb-3 lg:pt-[13px] xl:px-4 xl:pb-3.5">
+                    <h3 className="text-xl font-bold leading-tight lg:text-[15px] lg:leading-[1.15] xl:text-base">{title}</h3>
+                    <p className="mt-3 min-h-[72px] text-sm leading-relaxed text-slate-700 lg:mt-2 lg:min-h-[52px] lg:text-[10px] lg:leading-[1.35] xl:text-[11px]">{text}</p>
                     <a
                       href="#process"
-                      className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-brand-600 lg:mt-2 lg:text-[10px] xl:text-[11px]"
+                      className="mt-3 inline-flex items-center gap-2 text-sm font-bold text-brand-600 lg:mt-2 lg:text-[10px] xl:text-[11px]"
                     >
-                      See how it works <ArrowRight size={16} />
+                      Learn more <ArrowRight size={14} />
                     </a>
                   </div>
                 </article>
