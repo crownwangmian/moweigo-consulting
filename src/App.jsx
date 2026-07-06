@@ -75,19 +75,19 @@ const services = [
 const helpCards = [
   {
     icon: Code2,
-    image: '/images/service-development.svg',
+    image: '/images/service-development-photo.png',
     title: 'Find the Right Development Team',
     text: 'We help Swedish businesses identify reliable software development partners in China that match your requirements and budget.',
   },
   {
     icon: CheckSquare,
-    image: '/images/service-partners.svg',
+    image: '/images/service-partners-photo.png',
     title: 'Evaluate Technology Partners',
     text: 'We conduct technical and business evaluation to reduce risks and ensure you work with the right company.',
   },
   {
     icon: Users,
-    image: '/images/service-projects.svg',
+    image: '/images/service-projects-photo.png',
     title: 'Manage Cross-Border Projects',
     text: 'We support communication and coordination throughout the project lifecycle to ensure smooth execution.',
   },
@@ -322,22 +322,22 @@ function App() {
                   key={title}
                   className="group overflow-hidden rounded-md border border-slate-200 bg-white shadow-card transition duration-300 hover:-translate-y-0.5 hover:shadow-lg"
                 >
-                  <div className="relative h-40 overflow-hidden bg-navy-900 lg:h-[84px] xl:h-[92px]">
+                  <div className="relative h-40 overflow-hidden bg-navy-900 lg:h-[100px]">
                     <img
                       src={image}
                       alt=""
-                      className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                      className="h-full w-full object-cover object-center transition duration-500 group-hover:scale-105"
                     />
-                    <div className="absolute bottom-0 left-4 grid h-9 w-9 place-items-center rounded bg-brand-600 text-white shadow-lg lg:left-3 lg:h-8 lg:w-8">
-                      <Icon className="h-5 w-5 lg:h-4 lg:w-4" strokeWidth={1.8} />
+                    <div className="absolute bottom-0 left-4 grid h-[31px] w-[31px] place-items-center rounded bg-brand-600 text-white shadow-lg lg:left-3 lg:h-[27px] lg:w-[27px]">
+                      <Icon className="h-[17px] w-[17px] lg:h-3.5 lg:w-3.5" strokeWidth={1.8} />
                     </div>
                   </div>
-                  <div className="px-5 pb-5 pt-5 lg:px-3.5 lg:pb-3 lg:pt-[13px] xl:px-4 xl:pb-3.5">
+                  <div className="px-3.5 pb-3.5 pt-3.5 lg:px-2 lg:pb-1 lg:pt-[5px] xl:px-2.5 xl:pb-1">
                     <h3 className="text-xl font-bold leading-tight lg:text-[15px] lg:leading-[1.15] xl:text-base">{title}</h3>
-                    <p className="mt-3 min-h-[72px] text-sm leading-relaxed text-slate-700 lg:mt-2 lg:min-h-[52px] lg:text-[10px] lg:leading-[1.35] xl:text-[11px]">{text}</p>
+                    <p className="mt-3 min-h-[57px] text-sm leading-relaxed text-slate-700 lg:mt-2 lg:min-h-[34px] lg:text-[10px] lg:leading-[1.3] xl:text-[11px]">{text}</p>
                     <a
                       href="#process"
-                      className="mt-3 inline-flex items-center gap-2 text-sm font-bold text-brand-600 lg:mt-2 lg:text-[10px] xl:text-[11px]"
+                      className="mt-3 inline-flex items-center gap-2 text-sm font-bold text-brand-600 lg:mt-[5px] lg:text-[10px] xl:text-[11px]"
                     >
                       Learn more <ArrowRight size={14} />
                     </a>
