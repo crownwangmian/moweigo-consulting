@@ -226,7 +226,7 @@ function App() {
           </div>
           <a
             href="#contact"
-            className="hidden rounded-md bg-white px-4 py-1.5 text-[11px] font-bold text-brand-600 shadow-lg transition hover:-translate-y-0.5 lg:inline-flex xl:text-xs"
+            className="hidden rounded-md bg-white px-4 py-1.5 text-[11px] font-bold text-brand-600 shadow-lg transition duration-200 ease-out hover:-translate-y-0.5 hover:bg-blue-50 hover:brightness-105 lg:inline-flex xl:text-xs"
           >
             Let&apos;s Talk
           </a>
@@ -317,7 +317,7 @@ function App() {
               {helpCards.map(({ icon: Icon, image, title, text }) => (
                 <article
                   key={title}
-                  className="group overflow-hidden rounded-md border border-slate-200 bg-white shadow-card transition duration-300 hover:-translate-y-0.5 hover:shadow-lg"
+                  className="group overflow-hidden rounded-md border border-slate-200 bg-white shadow-card transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-lg"
                 >
                   <div className="relative h-40 overflow-hidden bg-navy-900 lg:h-[100px]">
                     <img
@@ -368,7 +368,7 @@ function App() {
           </div>
         </section>
 
-        <section id="process" className="bg-white px-5 py-16 md:py-20 lg:py-4 lg:pb-[66px] xl:py-6 xl:pb-[74px]">
+        <section id="process" className="bg-white px-5 py-16 md:py-20 lg:py-4 lg:pb-[11px] xl:py-6 xl:pb-[19px]">
           <div className="mx-auto max-w-6xl lg:w-[66%] lg:max-w-[1050px]">
             <SectionTitle>How It Works</SectionTitle>
             <div className="grid gap-10 md:grid-cols-4 md:gap-5">
@@ -391,7 +391,7 @@ function App() {
           </div>
         </section>
 
-        <section id="industries" className="bg-white px-5 py-10 md:py-12 lg:py-4">
+        <section id="industries" className="bg-white px-5 py-10 md:py-12 lg:pb-0 lg:pt-0">
           <div className="mx-auto max-w-5xl lg:w-[72%] lg:max-w-[900px]">
             <div className="text-center">
               <h2 className="text-2xl font-bold tracking-tight text-navy-950 md:text-[26px] lg:text-[15px] lg:leading-5 xl:text-base">
@@ -401,8 +401,8 @@ function App() {
             </div>
             <div className="mt-7 grid grid-cols-2 gap-x-6 gap-y-7 sm:grid-cols-3 lg:mt-3 lg:grid-cols-6 lg:gap-x-5 lg:gap-y-0">
               {industries.map(({ icon: Icon, label }) => (
-                <div key={label} className="flex flex-col items-center text-center">
-                  <Icon className="h-9 w-9 text-brand-600 lg:h-6 lg:w-6 xl:h-7 xl:w-7" strokeWidth={1.7} />
+                <div key={label} className="group flex flex-col items-center text-center">
+                  <Icon className="h-9 w-9 text-brand-600 transition-transform duration-300 ease-out group-hover:-translate-y-0.5 lg:h-6 lg:w-6 xl:h-7 xl:w-7" strokeWidth={1.7} />
                   <p className="mt-3 max-w-[118px] text-xs font-bold leading-tight text-navy-950 lg:mt-1.5 lg:max-w-[92px] lg:text-[8px] lg:leading-[1.2] xl:text-[9px]">
                     {label}
                   </p>
@@ -412,7 +412,7 @@ function App() {
           </div>
         </section>
 
-        <section id="about" className="bg-white px-5 py-12 md:py-14 lg:py-[14px] xl:py-4">
+        <section id="about" className="bg-white px-5 py-12 md:py-14 lg:pb-[14px] lg:pt-0 xl:pb-4 xl:pt-0">
           <div className="mx-auto grid max-w-6xl gap-10 lg:w-[82%] lg:max-w-[1050px] lg:grid-cols-[1fr_1fr] lg:gap-8">
             <div>
               <h2 className="text-2xl font-bold text-navy-950 lg:text-[12px] lg:leading-4 xl:text-[13px]">

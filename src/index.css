@@ -55,11 +55,11 @@ button {
 
 @layer components {
   .primary-button {
-    @apply inline-flex items-center justify-center gap-3 rounded-md bg-brand-600 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-blue-900/20 transition hover:-translate-y-0.5 hover:bg-brand-500;
+    @apply inline-flex items-center justify-center gap-3 rounded-md bg-brand-600 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-blue-900/20 transition duration-200 ease-out hover:-translate-y-0.5 hover:bg-brand-500 hover:brightness-110;
   }
 
   .secondary-button {
-    @apply inline-flex items-center justify-center gap-3 rounded-md border border-white/35 bg-navy-950/20 px-6 py-3.5 text-sm font-bold text-white backdrop-blur transition hover:-translate-y-0.5 hover:border-white/60 hover:bg-white/10;
+    @apply inline-flex items-center justify-center gap-3 rounded-md border border-white/35 bg-navy-950/20 px-6 py-3.5 text-sm font-bold text-white backdrop-blur transition duration-200 ease-out hover:-translate-y-0.5 hover:border-white/60 hover:bg-white/10 hover:brightness-110;
   }
 
 }
