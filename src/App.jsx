@@ -1,20 +1,25 @@
 import {
   ArrowRight,
+  BrainCircuit,
   Building2,
   CheckSquare,
+  Cloud,
   Code2,
   Globe2,
   Handshake,
+  Linkedin,
+  Mail,
   MapPin,
   Menu,
   MessageSquareText,
   MonitorSmartphone,
+  Phone,
   Rocket,
   Search,
   Users,
   X,
 } from 'lucide-react'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 
 const navItems = [
   ['Home', '#home'],
@@ -46,29 +51,6 @@ const featureItems = [
     icon: Globe2,
     title: 'Cross-Border Delivery',
     text: 'Project coordination between Sweden and China',
-  },
-]
-
-const services = [
-  {
-    icon: MonitorSmartphone,
-    title: 'IT Consulting',
-    text: 'Practical technology guidance for planning, evaluating and delivering IT initiatives.',
-  },
-  {
-    icon: Code2,
-    title: 'Software Development Outsourcing',
-    text: 'Support selecting and working with external software development teams for product delivery.',
-  },
-  {
-    icon: Search,
-    title: 'China Technology Partner Search',
-    text: 'A structured search and evaluation process for suitable technology partners in China.',
-  },
-  {
-    icon: Handshake,
-    title: 'Cross-Border Project Management',
-    text: 'Coordination between Swedish and Chinese stakeholders from planning through delivery.',
   },
 ]
 
@@ -139,18 +121,21 @@ const steps = [
   },
 ]
 
-const companyFacts = [
-  { icon: Building2, label: 'Company', value: 'Moweigo Sweden AB' },
-  { icon: Users, label: 'Founder', value: 'Mian Wang' },
-  { icon: MapPin, label: 'Location', value: 'Stockholm, Sweden' },
+const industries = [
+  { icon: Code2, label: 'Custom Software Development' },
+  { icon: BrainCircuit, label: 'AI Solutions' },
+  { icon: Cloud, label: 'Cloud & DevOps' },
+  { icon: Building2, label: 'Enterprise Systems' },
+  { icon: MonitorSmartphone, label: 'Web & Mobile Apps' },
+  { icon: Handshake, label: 'Technology Consulting' },
 ]
 
 function Logo({ compact = false }) {
   return (
-    <a href="#home" className="flex items-center gap-2.5" aria-label="Moweigo home">
+    <a href="#home" className={`flex items-center ${compact ? 'gap-2.5 lg:gap-3' : 'gap-2.5 lg:gap-2'}`} aria-label="Moweigo home">
       <svg
         viewBox="0 0 54 38"
-        className={compact ? 'h-7 w-10 lg:h-5 lg:w-8' : 'h-9 w-12 lg:h-7 lg:w-10'}
+        className={compact ? 'h-7 w-10 lg:h-6 lg:w-10' : 'h-9 w-12 lg:h-6 lg:w-9'}
         aria-hidden="true"
       >
         <defs>
@@ -170,12 +155,12 @@ function Logo({ compact = false }) {
       </svg>
       <span className="leading-none">
         <span
-          className={`${compact ? 'text-sm lg:text-[11px]' : 'text-[17px] lg:text-[14px]'} block font-extrabold tracking-[0.08em] text-white`}
+          className={`${compact ? 'text-sm lg:text-[13px]' : 'text-[17px] lg:text-[13px]'} block font-extrabold tracking-[0.08em] text-white`}
         >
           MOWEIGO
         </span>
         <span
-          className={`${compact ? 'tracking-[0.28em]' : 'tracking-[0.52em]'} mt-1 block text-[7px] font-semibold text-slate-300 lg:text-[5px]`}
+          className={`${compact ? 'tracking-[0.28em] lg:text-[6px]' : 'tracking-[0.52em] lg:text-[5px]'} mt-1 block text-[7px] font-semibold text-slate-300`}
         >
           {compact ? 'SWEDEN AB' : 'CONSULTING'}
         </span>
@@ -201,6 +186,18 @@ function SectionTitle({ children, light = false }) {
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false)
+  const [floatingContactVisible, setFloatingContactVisible] = useState(false)
+  const [floatingContactClosed, setFloatingContactClosed] = useState(false)
+
+  useEffect(() => {
+    if (floatingContactClosed) return undefined
+
+    const timer = window.setTimeout(() => {
+      setFloatingContactVisible(true)
+    }, 10000)
+
+    return () => window.clearTimeout(timer)
+  }, [floatingContactClosed])
 
   return (
     <div className="min-h-screen overflow-hidden bg-white text-navy-950">
@@ -212,7 +209,7 @@ function App() {
         <div className="hero-grid absolute inset-0 opacity-10" />
         <nav className="relative z-30 mx-auto flex h-20 max-w-[1440px] items-center justify-between px-5 lg:h-[54px] lg:px-7">
           <Logo />
-          <div className="hidden items-center gap-7 lg:flex">
+          <div className="hidden translate-x-[30px] items-center gap-[21px] lg:flex">
             {navItems.map(([label, href], index) => (
               <a
                 key={label}
@@ -229,7 +226,7 @@ function App() {
           </div>
           <a
             href="#contact"
-            className="hidden rounded-md bg-white px-5 py-2.5 text-[11px] font-bold text-brand-600 shadow-lg transition hover:-translate-y-0.5 lg:inline-flex xl:text-xs"
+            className="hidden rounded-md bg-white px-4 py-1.5 text-[11px] font-bold text-brand-600 shadow-lg transition hover:-translate-y-0.5 lg:inline-flex xl:text-xs"
           >
             Let&apos;s Talk
           </a>
@@ -272,7 +269,7 @@ function App() {
               <br />
               in China
             </h1>
-            <p className="mt-6 max-w-[490px] text-[17px] leading-relaxed text-slate-100 md:text-lg lg:mt-3 lg:max-w-[360px] lg:text-[13px] lg:leading-[1.45] xl:max-w-[420px]">
+            <p className="mt-6 max-w-[490px] text-[17px] leading-relaxed text-slate-100 md:text-lg lg:mt-3 lg:max-w-[280px] lg:text-[13px] lg:leading-[1.45] xl:max-w-[420px]">
               Moweigo Consulting helps Swedish businesses identify, evaluate and
               work with trusted Chinese software development companies.
             </p>
@@ -348,10 +345,10 @@ function App() {
           </div>
         </section>
 
-        <section className="relative overflow-hidden bg-navy-950 px-5 py-12 text-white md:py-14 lg:py-5 xl:py-7">
-          <div className="reason-globe absolute -bottom-44 -right-32 h-[470px] w-[470px] rounded-full border border-brand-400/30" />
+        <section className="relative mt-3 overflow-hidden bg-navy-950 px-5 py-12 text-white md:py-14 lg:py-5 xl:py-7">
+          <div className="reason-globe absolute -bottom-44 -right-32 h-[470px] w-[470px] rounded-full border border-brand-400/30 lg:-right-[200px] lg:h-[270px] lg:w-[270px]" />
           <div className="relative mx-auto grid max-w-7xl gap-9 lg:w-[90%] lg:grid-cols-[1.15fr_4fr] lg:items-center lg:gap-5 2xl:max-w-[1380px]">
-            <h2 className="text-3xl font-bold leading-tight md:text-4xl lg:text-[24px] xl:text-[28px]">
+            <h2 className="text-3xl font-bold leading-tight md:text-4xl lg:self-start lg:-translate-y-[14px] lg:pt-2 lg:text-[16px] lg:leading-[1.15] xl:text-[18px]">
               Why Work
               <br />
               With Moweigo?
@@ -371,14 +368,14 @@ function App() {
           </div>
         </section>
 
-        <section id="process" className="bg-white px-5 py-16 md:py-20 lg:py-4 xl:py-6">
+        <section id="process" className="bg-white px-5 py-16 md:py-20 lg:py-4 lg:pb-[66px] xl:py-6 xl:pb-[74px]">
           <div className="mx-auto max-w-6xl lg:w-[66%] lg:max-w-[1050px]">
             <SectionTitle>How It Works</SectionTitle>
             <div className="grid gap-10 md:grid-cols-4 md:gap-5">
               {steps.map(({ icon: Icon, title, text }, index) => (
                 <div key={title} className="relative text-center md:text-left">
                   <div className="relative mx-auto w-fit md:mx-0">
-                    <span className="absolute -left-3 -top-4 grid h-7 w-7 place-items-center rounded-full bg-brand-600 text-xs font-bold text-white lg:-left-2 lg:-top-3 lg:h-5 lg:w-5 lg:text-[9px]">
+                    <span className="absolute -left-3 -top-4 grid h-7 w-7 place-items-center rounded-full bg-brand-600 text-xs font-bold text-white lg:-left-2 lg:-top-3 lg:h-[25px] lg:w-[25px] lg:text-[9px]">
                       {index + 1}
                     </span>
                     <Icon className="h-[49px] w-[49px] text-brand-600 lg:h-9 lg:w-9 xl:h-10 xl:w-10" strokeWidth={1.5} />
@@ -394,97 +391,90 @@ function App() {
           </div>
         </section>
 
-        <section className="bg-[#f3f7fd] px-5 py-12 lg:py-3 xl:py-4">
-          <div className="mx-auto max-w-6xl lg:w-[76%] lg:max-w-[1240px]">
-            <SectionTitle>Moweigo at a Glance</SectionTitle>
-            <div className="grid gap-4 md:grid-cols-3 lg:gap-5">
-              {companyFacts.map(({ icon: Icon, label, value }) => (
-                <div key={label} className="flex items-center gap-4 rounded-md border border-slate-200 bg-white px-5 py-4 shadow-card lg:gap-3 lg:px-4 lg:py-3">
-                  <Icon className="h-9 w-9 shrink-0 text-brand-600 lg:h-7 lg:w-7 xl:h-8 xl:w-8" strokeWidth={1.5} />
-                  <div>
-                    <span className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-500 lg:text-[8px]">{label}</span>
-                    <span className="mt-1 block text-sm font-bold text-navy-950 lg:text-[10px] xl:text-[11px]">{value}</span>
-                  </div>
+        <section id="industries" className="bg-white px-5 py-10 md:py-12 lg:py-4">
+          <div className="mx-auto max-w-5xl lg:w-[72%] lg:max-w-[900px]">
+            <div className="text-center">
+              <h2 className="text-2xl font-bold tracking-tight text-navy-950 md:text-[26px] lg:text-[15px] lg:leading-5 xl:text-base">
+                Industries We Support
+              </h2>
+              <span className="mx-auto mt-2 block h-0.5 w-8 bg-brand-500 lg:mt-1 lg:w-6" />
+            </div>
+            <div className="mt-7 grid grid-cols-2 gap-x-6 gap-y-7 sm:grid-cols-3 lg:mt-3 lg:grid-cols-6 lg:gap-x-5 lg:gap-y-0">
+              {industries.map(({ icon: Icon, label }) => (
+                <div key={label} className="flex flex-col items-center text-center">
+                  <Icon className="h-9 w-9 text-brand-600 lg:h-6 lg:w-6 xl:h-7 xl:w-7" strokeWidth={1.7} />
+                  <p className="mt-3 max-w-[118px] text-xs font-bold leading-tight text-navy-950 lg:mt-1.5 lg:max-w-[92px] lg:text-[8px] lg:leading-[1.2] xl:text-[9px]">
+                    {label}
+                  </p>
                 </div>
               ))}
             </div>
           </div>
         </section>
 
-        <section id="about" className="bg-white px-5 py-16 md:py-20 lg:py-3 xl:py-5">
-          <div className="mx-auto grid max-w-6xl gap-12 lg:w-[82%] lg:max-w-[1320px] lg:grid-cols-2 lg:gap-0">
-            <div className="lg:border-r lg:border-slate-200 lg:pr-8 xl:pr-10">
-              <h2 className="text-2xl font-bold lg:text-base xl:text-lg">About Moweigo Sweden AB</h2>
-              <span className="mt-3 block h-0.5 w-8 bg-brand-500 lg:mt-2 lg:w-6" />
-              <div className="mt-7 grid gap-6 sm:grid-cols-[190px_1fr] lg:mt-2 lg:grid-cols-[130px_1fr] lg:gap-5 xl:grid-cols-[150px_1fr]">
-                <aside
-                  className="relative min-h-[220px] overflow-hidden rounded-md bg-navy-950 p-5 text-white shadow-glow sm:min-h-[190px] lg:min-h-[150px] lg:p-4 xl:min-h-[170px]"
-                  aria-label="Mian Wang, Founder"
-                >
-                  <div className="absolute -right-12 -top-10 h-36 w-36 rounded-full border border-brand-400/25" />
-                  <div className="absolute -bottom-14 -left-12 h-32 w-32 rounded-full bg-brand-500/10" />
-                  <div className="relative flex h-full min-h-[180px] flex-col justify-between sm:min-h-[150px] lg:min-h-[118px] xl:min-h-[138px]">
-                    <span className="grid h-12 w-12 place-items-center rounded-full border border-brand-400/35 bg-brand-500/15 text-sm font-bold tracking-[0.12em] text-brand-400 lg:h-9 lg:w-9 lg:text-[10px]">
-                      MW
-                    </span>
-                    <div>
-                      <span className="mb-3 block h-0.5 w-7 bg-brand-400 lg:mb-2 lg:w-5" />
-                      <h3 className="text-xl font-bold tracking-tight lg:text-sm xl:text-base">
-                        Mian Wang
-                      </h3>
-                      <p className="mt-1 text-xs font-semibold uppercase tracking-[0.16em] text-slate-300 lg:text-[8px] xl:text-[9px]">
-                        Founder
-                      </p>
-                    </div>
-                  </div>
-                </aside>
-                <div>
-                  <p className="text-sm leading-relaxed text-slate-700 lg:text-[9px] xl:text-[10px]">
-                    Moweigo Sweden AB is a Stockholm-based technology company
-                    offering IT consulting and software development outsourcing.
+        <section id="about" className="bg-white px-5 py-12 md:py-14 lg:py-[14px] xl:py-4">
+          <div className="mx-auto grid max-w-6xl gap-10 lg:w-[82%] lg:max-w-[1050px] lg:grid-cols-[1fr_1fr] lg:gap-8">
+            <div>
+              <h2 className="text-2xl font-bold text-navy-950 lg:text-[12px] lg:leading-4 xl:text-[13px]">
+                About Moweigo Consulting
+              </h2>
+              <span className="mt-3 block h-0.5 w-8 bg-brand-500 lg:mt-1 lg:h-px lg:w-4 xl:w-5" />
+              <div className="mt-7 grid gap-5 sm:grid-cols-[150px_1fr] lg:mt-2 lg:grid-cols-[104px_1fr] lg:gap-4 xl:grid-cols-[112px_1fr]">
+                <div className="overflow-hidden rounded-md bg-slate-200 shadow-card lg:h-[118px] lg:w-[104px] xl:h-[122px] xl:w-[112px]">
+                  <img
+                    src="/images/founder-placeholder.svg"
+                    alt="Founder portrait placeholder"
+                    className="h-full w-full object-cover"
+                  />
+                </div>
+                <div className="flex flex-col items-start lg:min-h-[118px] xl:min-h-[122px]">
+                  <p className="text-sm leading-relaxed text-slate-700 lg:text-[7px] lg:leading-[1.55] xl:text-[8px]">
+                    Moweigo Consulting is a Sweden-based IT consulting company.
+                    We help Swedish businesses connect with reliable Chinese
+                    software development companies and technology partners.
                   </p>
-                  <p className="mt-5 text-sm leading-relaxed text-slate-700 lg:mt-3 lg:text-[9px] xl:text-[10px]">
-                    We also support China technology partner search and manage
-                    cross-border projects between Sweden and China.
+                  <p className="mt-5 text-sm leading-relaxed text-slate-700 lg:mt-2 lg:text-[7px] lg:leading-[1.55] xl:text-[8px]">
+                    Our goal is to make international technology collaboration
+                    simpler, safer and more efficient.
                   </p>
-                  <a href="#services" className="primary-button mt-6 !px-5 !py-3 lg:mt-3 lg:!px-4 lg:!py-2">
-                    Explore Our Services <ArrowRight size={17} />
+                  <a href="#about" className="primary-button mt-6 !px-5 !py-3 lg:mt-auto lg:h-[22px] lg:!px-3 lg:!py-0 lg:text-[7px] xl:text-[8px]">
+                    Learn More About Us <ArrowRight size={14} />
                   </a>
                 </div>
               </div>
             </div>
 
-            <div id="company" className="lg:pl-8 xl:pl-10">
-              <h2 className="text-2xl font-bold lg:text-base xl:text-lg">Company Information</h2>
-              <span className="mt-3 block h-0.5 w-8 bg-brand-500 lg:mt-2 lg:w-6" />
-              <div className="mt-7 grid gap-9 md:grid-cols-[1fr_1.1fr] lg:mt-2 lg:gap-5">
-                <div className="space-y-6 pt-1 lg:space-y-4">
-                  <ContactLine icon={Building2}>Moweigo Sweden AB</ContactLine>
-                  <ContactLine icon={Users}>Mian Wang, Founder</ContactLine>
-                  <ContactLine icon={MapPin}>Stockholm, Sweden</ContactLine>
+            <div>
+              <h2 className="text-2xl font-bold text-navy-950 lg:text-[12px] lg:leading-4 xl:text-[13px]">
+                Let&apos;s Build Something Great Together
+              </h2>
+              <span className="mt-3 block h-0.5 w-8 bg-brand-500 lg:mt-1 lg:h-px lg:w-4 xl:w-5" />
+              <div className="mt-7 lg:mt-3">
+                <div className="grid gap-4 rounded-md border border-slate-200 bg-white p-5 shadow-card sm:grid-cols-2 lg:gap-x-5 lg:gap-y-3 lg:p-4">
+                  {[
+                    { icon: Mail, text: 'info@moweigo.com' },
+                    { icon: Phone, text: '+46 73 6 73 1111' },
+                    { icon: MapPin, text: 'Stockholm, Sweden' },
+                    { icon: Linkedin, text: 'linkedin.com/company/moweigo-consulting' },
+                  ].map(({ icon: Icon, text }) => (
+                    <div key={text} className="flex items-start gap-3 text-sm text-slate-700 lg:gap-2 lg:text-[7px] lg:leading-3 xl:text-[8px]">
+                      <Icon className="mt-0.5 h-4 w-4 shrink-0 text-brand-600 lg:h-3 lg:w-3" strokeWidth={1.7} />
+                      <span>{text}</span>
+                    </div>
+                  ))}
                 </div>
-                <aside className="rounded-lg bg-navy-900 p-5 text-white shadow-xl lg:rounded-md lg:p-3">
-                  <h3 className="text-sm font-bold lg:text-[10px]">Core Services</h3>
-                  <ul className="mt-4 space-y-3 lg:mt-2 lg:space-y-1.5">
-                    {services.map(({ title }) => (
-                      <li key={title} className="flex items-start gap-2 text-xs leading-tight text-slate-200 lg:text-[8px] xl:text-[9px]">
-                        <CheckSquare className="h-4 w-4 shrink-0 text-brand-400 lg:h-3 lg:w-3" strokeWidth={1.8} />
-                        <span>{title}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </aside>
               </div>
             </div>
           </div>
         </section>
+
       </main>
 
-      <footer className="bg-navy-950 px-5 py-9 text-white lg:py-4">
-        <div className="mx-auto grid max-w-6xl gap-10 border-b border-white/10 pb-7 sm:grid-cols-2 lg:w-[82%] lg:max-w-[1320px] lg:grid-cols-[1.4fr_1fr_1fr_.8fr] lg:gap-8 lg:pb-4">
+      <footer className="bg-navy-950 px-5 py-9 text-white lg:pb-2 lg:pt-3">
+        <div className="mx-auto grid max-w-6xl gap-10 border-b border-white/10 pb-7 sm:grid-cols-2 lg:w-[82%] lg:max-w-[1320px] lg:grid-cols-[1.2fr_.8fr_.8fr_1.15fr] lg:gap-6 lg:pb-2.5">
           <div>
             <Logo compact />
-            <p className="mt-5 max-w-[230px] text-xs leading-relaxed text-slate-300 lg:mt-3 lg:text-[9px]">
+            <p className="mt-5 max-w-[230px] text-xs leading-relaxed text-slate-300 lg:mt-2 lg:text-[9px] lg:leading-[1.35]">
               Bridging Sweden and China
               <br />
               Through Technology
@@ -508,28 +498,74 @@ function App() {
             <span>Cross-Border Project Management</span>
           </FooterGroup>
         </div>
-        <p className="mx-auto max-w-6xl pt-5 text-center text-[11px] text-slate-400 lg:pt-3 lg:text-[8px]">
+        <p className="mx-auto max-w-6xl pt-5 text-center text-[11px] text-slate-400 lg:pt-1.5 lg:text-[8px] lg:leading-[1.1]">
           © 2026 Moweigo Sweden AB. All rights reserved.
         </p>
       </footer>
+
+      <FloatingContactCard
+        visible={floatingContactVisible && !floatingContactClosed}
+        onClose={() => {
+          setFloatingContactClosed(true)
+          setFloatingContactVisible(false)
+        }}
+      />
     </div>
   )
 }
 
-function ContactLine({ icon: Icon, children }) {
+function FloatingContactCard({ visible, onClose }) {
   return (
-    <div className="flex items-start gap-4 text-sm text-slate-700 lg:gap-3 lg:text-[9px] xl:text-[10px]">
-      <Icon className="mt-0.5 h-[21px] w-[21px] shrink-0 text-brand-600 lg:h-4 lg:w-4" strokeWidth={1.8} />
-      <span className="break-all leading-relaxed">{children}</span>
-    </div>
+    <aside
+      aria-hidden={!visible}
+      className={`fixed bottom-6 right-6 z-50 hidden w-[280px] rounded-md border border-white/10 bg-navy-950 p-4 text-white shadow-2xl transition-all duration-700 ease-out lg:block ${
+        visible ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-4 opacity-0'
+      }`}
+    >
+      <button
+        type="button"
+        aria-label="Close contact card"
+        onClick={onClose}
+        className="absolute right-3 top-3 rounded-full border border-white/10 p-1 text-slate-300 transition hover:border-brand-400/50 hover:text-white"
+      >
+        <X className="h-3.5 w-3.5" strokeWidth={1.8} />
+      </button>
+
+      <h3 className="pr-8 text-sm font-bold leading-5">Send us a message</h3>
+      <div className="mt-4 space-y-3">
+        <input
+          aria-label="Name"
+          className="h-10 w-full rounded border border-white/15 bg-navy-900 px-3 text-[11px] text-white placeholder:text-slate-400"
+          placeholder="Your Name"
+        />
+        <input
+          aria-label="Email"
+          className="h-10 w-full rounded border border-white/15 bg-navy-900 px-3 text-[11px] text-white placeholder:text-slate-400"
+          placeholder="Your Email"
+        />
+        <input
+          aria-label="Company"
+          className="h-10 w-full rounded border border-white/15 bg-navy-900 px-3 text-[11px] text-white placeholder:text-slate-400"
+          placeholder="Company"
+        />
+        <textarea
+          aria-label="Message"
+          className="h-20 w-full resize-none rounded border border-white/15 bg-navy-900 px-3 py-2 text-[11px] text-white placeholder:text-slate-400"
+          placeholder="How can we help you?"
+        />
+        <button type="button" className="h-10 w-full rounded bg-brand-600 text-[11px] font-bold text-white transition hover:bg-brand-500">
+          Send Message
+        </button>
+      </div>
+    </aside>
   )
 }
 
 function FooterGroup({ title, children }) {
   return (
     <div>
-      <h3 className="text-xs font-bold lg:text-[9px]">{title}</h3>
-      <div className="mt-4 flex flex-col gap-2 text-xs text-slate-300 lg:mt-2 lg:gap-1 lg:text-[9px] [&_a]:transition [&_a]:hover:text-brand-400">
+      <h3 className="text-xs font-bold lg:text-[9px] lg:leading-tight">{title}</h3>
+      <div className="mt-4 flex flex-col gap-2 text-xs text-slate-300 lg:mt-1.5 lg:gap-0.5 lg:text-[9px] lg:leading-[1.25] [&_a]:transition [&_a]:hover:text-brand-400">
         {children}
       </div>
     </div>
