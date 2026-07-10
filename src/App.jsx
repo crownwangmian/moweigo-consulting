@@ -412,7 +412,7 @@ function App() {
           </div>
         </section>
 
-        <section id="about" className="bg-white px-5 py-12 md:py-14 lg:pb-[14px] lg:pt-0 xl:pb-4 xl:pt-0">
+        <section id="about" className="bg-white px-5 py-12 md:py-14 lg:mt-7 lg:pb-[14px] lg:pt-0 xl:pb-4 xl:pt-0">
           <div className="mx-auto grid max-w-6xl gap-10 lg:w-[82%] lg:max-w-[1050px] lg:grid-cols-[1fr_1fr] lg:gap-8">
             <div>
               <h2 className="text-2xl font-bold text-navy-950 lg:text-[12px] lg:leading-4 xl:text-[13px]">
@@ -422,9 +422,9 @@ function App() {
               <div className="mt-7 grid gap-5 sm:grid-cols-[150px_1fr] lg:mt-2 lg:grid-cols-[104px_1fr] lg:gap-4 xl:grid-cols-[112px_1fr]">
                 <div className="overflow-hidden rounded-md bg-slate-200 shadow-card lg:h-[118px] lg:w-[104px] xl:h-[122px] xl:w-[112px]">
                   <img
-                    src="/images/founder-placeholder.svg"
-                    alt="Founder portrait placeholder"
-                    className="h-full w-full object-cover"
+                    src="/images/mianpicture.png"
+                    alt="Mian Wang, Founder"
+                    className="h-full w-full object-cover object-[center_42%]"
                   />
                 </div>
                 <div className="flex flex-col items-start lg:min-h-[118px] xl:min-h-[122px]">
