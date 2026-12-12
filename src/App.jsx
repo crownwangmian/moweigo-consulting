@@ -24,6 +24,7 @@ import {
   X,
 } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
+import { CityLink, CityTimes } from './CityLink'
 
 const imageUrl = (name) => import.meta.env.BASE_URL + 'images/' + name + '.webp'
 
@@ -269,11 +270,10 @@ function Navigation() {
 }
 
 function Hero() {
+  const [paused, setPaused] = useState(false)
   return (
     <header id="home">
-      <div className="sky">
-        <img src={imageUrl('hero-panorama-v2')} alt="" fetchPriority="high" />
-      </div>
+      <CityLink image={imageUrl('hero-panorama-v2')} paused={paused} />
       <Navigation />
       <div className="wrap intro">
         <h1>
@@ -295,6 +295,7 @@ function Hero() {
             Our Services <ChevronDown size={17} />
           </a>
         </div>
+        <CityTimes paused={paused} onToggle={() => setPaused(!paused)} />
       </div>
       <div className="wrap features">
         {features.map(([Icon, title, text]) => (
@@ -480,10 +481,32 @@ function Company() {
 }
 
 function App() {
+  const main = useRef(null)
+
+  useEffect(() => {
+    if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+      return
+    // Animate only on first entry. Content remains visible without an observer.
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue
+          entry.target.classList.add('arrived')
+          observer.unobserve(entry.target)
+        }
+      },
+      { rootMargin: '0px 0px 24px' },
+    )
+    main.current
+      .querySelectorAll('.heading, article, .benefits, #process li, #industries ul, .portrait, form')
+      .forEach((item) => observer.observe(item))
+    return () => observer.disconnect()
+  }, [])
+
   return (
     <>
       <Hero />
-      <main>
+      <main ref={main}>
         <Services />
         <Process />
         <Company />
